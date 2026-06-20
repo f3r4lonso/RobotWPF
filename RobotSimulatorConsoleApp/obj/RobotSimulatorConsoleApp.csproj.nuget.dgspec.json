@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Morry\\source\\repos\\RobotSimulatorConsoleApp\\RobotSimulatorConsoleApp\\RobotSimulatorConsoleApp.csproj": {}
+    "C:\\Users\\Morry\\source\\RobotWPF\\RobotSimulatorConsoleApp\\RobotSimulatorConsoleApp.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Morry\\source\\repos\\RobotSimulatorConsoleApp\\RobotSimulatorConsoleApp\\RobotSimulatorConsoleApp.csproj": {
+    "C:\\Users\\Morry\\source\\RobotWPF\\RobotSimulatorConsoleApp\\RobotSimulatorConsoleApp.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Morry\\source\\repos\\RobotSimulatorConsoleApp\\RobotSimulatorConsoleApp\\RobotSimulatorConsoleApp.csproj",
+        "projectUniqueName": "C:\\Users\\Morry\\source\\RobotWPF\\RobotSimulatorConsoleApp\\RobotSimulatorConsoleApp.csproj",
         "projectName": "RobotSimulatorConsoleApp",
-        "projectPath": "C:\\Users\\Morry\\source\\repos\\RobotSimulatorConsoleApp\\RobotSimulatorConsoleApp\\RobotSimulatorConsoleApp.csproj",
+        "projectPath": "C:\\Users\\Morry\\source\\RobotWPF\\RobotSimulatorConsoleApp\\RobotSimulatorConsoleApp.csproj",
         "packagesPath": "C:\\Users\\Morry\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Morry\\source\\repos\\RobotSimulatorConsoleApp\\RobotSimulatorConsoleApp\\obj\\",
+        "outputPath": "C:\\Users\\Morry\\source\\RobotWPF\\RobotSimulatorConsoleApp\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Morry\\AppData\\Roaming\\NuGet\\NuGet.Config",

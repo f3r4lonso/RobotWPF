@@ -131,60 +131,76 @@ namespace RobotSimulatorConsoleApp
         }
 
         // Button handlers: add task to pending list and enqueue
-        private async void OnMoveForward(object? sender, RoutedEventArgs? e)
+        private void OnMoveForward(object? sender, RoutedEventArgs? e)
         {
             var t = CreateMovement("Move Forward", 2000);
-            _pending.Add(t);
-            await _scheduler.EnqueueAsync(t);
+            if (_scheduler.TryEnqueue(t))
+            {
+                _pending.Add(t);
+            }
         }
 
-        private async void OnMoveBack(object? sender, RoutedEventArgs? e)
+        private void OnMoveBack(object? sender, RoutedEventArgs? e)
         {
             var t = CreateMovement("Move Back", 2000);
-            _pending.Add(t);
-            await _scheduler.EnqueueAsync(t);
+            if (_scheduler.TryEnqueue(t))
+            {
+                _pending.Add(t);
+            }
         }
 
-        private async void OnMoveLeft(object? sender, RoutedEventArgs? e)
+        private void OnMoveLeft(object? sender, RoutedEventArgs? e)
         {
             var t = CreateMovement("Move Left", 1500);
-            _pending.Add(t);
-            await _scheduler.EnqueueAsync(t);
+            if (_scheduler.TryEnqueue(t))
+            {
+                _pending.Add(t);
+            }
         }
 
-        private async void OnMoveRight(object? sender, RoutedEventArgs? e)
+        private void OnMoveRight(object? sender, RoutedEventArgs? e)
         {
             var t = CreateMovement("Move Right", 1500);
-            _pending.Add(t);
-            await _scheduler.EnqueueAsync(t);
+            if (_scheduler.TryEnqueue(t))
+            {
+                _pending.Add(t);
+            }
         }
 
-        private async void OnCam1(object? sender, RoutedEventArgs? e)
+        private void OnCam1(object? sender, RoutedEventArgs? e)
         {
             var t = CreateMonitoring("Camera 1", 2500);
-            _pending.Add(t);
-            await _scheduler.EnqueueAsync(t);
+            if (_scheduler.TryEnqueue(t))
+            {
+                _pending.Add(t);
+            }
         }
 
-        private async void OnCam2(object? sender, RoutedEventArgs? e)
+        private void OnCam2(object? sender, RoutedEventArgs? e)
         {
             var t = CreateMonitoring("Camera 2", 2500);
-            _pending.Add(t);
-            await _scheduler.EnqueueAsync(t);
+            if (_scheduler.TryEnqueue(t))
+            {
+                _pending.Add(t);
+            }
         }
 
-        private async void OnSensor1(object? sender, RoutedEventArgs? e)
+        private void OnSensor1(object? sender, RoutedEventArgs? e)
         {
             var t = CreateMonitoring("Sensor 1", 1200);
-            _pending.Add(t);
-            await _scheduler.EnqueueAsync(t);
+            if (_scheduler.TryEnqueue(t))
+            {
+                _pending.Add(t);
+            }
         }
 
-        private async void OnSensor2(object? sender, RoutedEventArgs? e)
+        private void OnSensor2(object? sender, RoutedEventArgs? e)
         {
             var t = CreateMonitoring("Sensor 2", 1200);
-            _pending.Add(t);
-            await _scheduler.EnqueueAsync(t);
+            if (_scheduler.TryEnqueue(t))
+            {
+                _pending.Add(t);
+            }
         }
 
         private async void OnStartRobot(object sender, RoutedEventArgs e)

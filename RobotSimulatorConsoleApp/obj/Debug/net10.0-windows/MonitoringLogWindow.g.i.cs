@@ -61,7 +61,7 @@ namespace RobotSimulatorConsoleApp {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/RobotSimulatorConsoleApp;component/monitoringlogwindow.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/RobotSimulatorConsoleApp;V1.0.0.0;component/monitoringlogwindow.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\MonitoringLogWindow.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

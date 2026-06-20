@@ -30,6 +30,7 @@ namespace RobotSimulatorConsoleApp;
 
         private bool _stopMovementRequested = false;
         private bool _stopMonitoringRequested = false;
+        private bool _acceptingNewTasks = true;
 
         public Task Completion { get; private set; } = Task.CompletedTask;
 
@@ -38,9 +39,15 @@ namespace RobotSimulatorConsoleApp;
         public event Action<RobotTask, string>? TaskEvent; // task and status: START/FINISH
         public event Action<string>? SchedulerEvent; // scheduler status: STOP, STOPPED
 
-        public ValueTask EnqueueAsync(RobotTask task, CancellationToken token = default)
+        public bool TryEnqueue(RobotTask task)
         {
-            return _inbound.Writer.WriteAsync(task, token);
+            if (task == null)
+                throw new ArgumentNullException(nameof(task));
+
+            if (!_acceptingNewTasks)
+                return false;
+
+            return _inbound.Writer.TryWrite(task);
         }
 
         public void Complete()
@@ -53,6 +60,7 @@ namespace RobotSimulatorConsoleApp;
         {
             try
             {
+                _acceptingNewTasks = false;
                 SchedulerEvent?.Invoke("STOP");
                 // Complete the inbound channel to stop accepting new tasks
                 _inbound.Writer.Complete();
@@ -93,6 +101,7 @@ namespace RobotSimulatorConsoleApp;
             // Resetear los flags
             _stopMovementRequested = false;
             _stopMonitoringRequested = false;
+            _acceptingNewTasks = true;
 
             // Inicia el distribuidor (no await aquí) para que pueda mover tareas a canales internos
             // mientras los procesadores estén en ejecución y la UI siga encolando.
