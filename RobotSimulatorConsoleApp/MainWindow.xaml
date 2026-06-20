@@ -1,0 +1,54 @@
+<Window x:Class="RobotSimulatorConsoleApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Robot Simulator" Height="600" Width="1000"
+        KeyDown="MainWindow_KeyDown">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Panel: Buttons -->
+        <StackPanel Grid.Column="0" Margin="10" Background="LightGray">
+            <TextBlock Text="Movement Controls" FontWeight="Bold" Margin="0,0,0,10"/>
+            <Button Content="Move Forward (↑)" Click="OnMoveForward" Margin="0,5" Padding="5"/>
+            <Button Content="Move Back (↓)" Click="OnMoveBack" Margin="0,5" Padding="5"/>
+            <Button Content="Move Left (←)" Click="OnMoveLeft" Margin="0,5" Padding="5"/>
+            <Button Content="Move Right (→)" Click="OnMoveRight" Margin="0,5" Padding="5"/>
+            <Button Content="Stop Movement" Click="OnStopMovement" Margin="0,5" Padding="5" Foreground="Red"/>
+
+            <TextBlock Text="Monitoring Controls" FontWeight="Bold" Margin="0,20,0,10"/>
+            <Button Content="Camera 1 (1)" Click="OnCam1" Margin="0,5" Padding="5"/>
+            <Button Content="Camera 2 (2)" Click="OnCam2" Margin="0,5" Padding="5"/>
+            <Button Content="Sensor 1 (3)" Click="OnSensor1" Margin="0,5" Padding="5"/>
+            <Button Content="Sensor 2 (4)" Click="OnSensor2" Margin="0,5" Padding="5"/>
+            <Button Content="Stop Monitoring" Click="OnStopMonitoring" Margin="0,5" Padding="5" Foreground="Red"/>
+
+            <TextBlock Text="Robot Controls" FontWeight="Bold" Margin="0,20,0,10"/>
+            <Button Content="Start Robot" Click="OnStartRobot" Margin="0,5" Padding="5" Background="Green" Foreground="White"/>
+            <Button Content="Stop Robot" Click="OnStopRobot" Margin="0,5" Padding="5" Background="Red" Foreground="White"/>
+            <Button Content="Clear" Click="OnClear" Margin="0,5" Padding="5"/>
+            <Button Content="Clear Logs" Click="OnClearLogs" Margin="0,5" Padding="5"/>
+        </StackPanel>
+
+        <!-- Right Panel: Pending Tasks -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="Pending Tasks" FontWeight="Bold" Margin="10"/>
+            <ListView Grid.Row="1" x:Name="PendingListView" Margin="10">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Task Name" Width="200" DisplayMemberBinding="{Binding Name}"/>
+                        <GridViewColumn Header="Type" Width="100" DisplayMemberBinding="{Binding Type}"/>
+                        <GridViewColumn Header="Execution Time (ms)" Width="150" DisplayMemberBinding="{Binding ExecutionTimeMs}"/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,14 @@
+C:\Users\Morry\source\repos\RobotSimulatorConsoleApp\RobotSimulatorConsoleApp\obj\Debug\net10.0\RobotSimulatorConsoleApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Morry\source\repos\RobotSimulatorConsoleApp\RobotSimulatorConsoleApp\obj\Debug\net10.0\RobotSimulatorConsoleApp.AssemblyInfoInputs.cache
+C:\Users\Morry\source\repos\RobotSimulatorConsoleApp\RobotSimulatorConsoleApp\obj\Debug\net10.0\RobotSimulatorConsoleApp.AssemblyInfo.cs
+C:\Users\Morry\source\repos\RobotSimulatorConsoleApp\RobotSimulatorConsoleApp\obj\Debug\net10.0\RobotSimulatorConsoleApp.csproj.CoreCompileInputs.cache
+C:\Users\Morry\source\repos\RobotSimulatorConsoleApp\RobotSimulatorConsoleApp\bin\Debug\net10.0\RobotSimulatorConsoleApp.exe
+C:\Users\Morry\source\repos\RobotSimulatorConsoleApp\RobotSimulatorConsoleApp\bin\Debug\net10.0\RobotSimulatorConsoleApp.deps.json
+C:\Users\Morry\source\repos\RobotSimulatorConsoleApp\RobotSimulatorConsoleApp\bin\Debug\net10.0\RobotSimulatorConsoleApp.runtimeconfig.json
+C:\Users\Morry\source\repos\RobotSimulatorConsoleApp\RobotSimulatorConsoleApp\bin\Debug\net10.0\RobotSimulatorConsoleApp.dll
+C:\Users\Morry\source\repos\RobotSimulatorConsoleApp\RobotSimulatorConsoleApp\bin\Debug\net10.0\RobotSimulatorConsoleApp.pdb
+C:\Users\Morry\source\repos\RobotSimulatorConsoleApp\RobotSimulatorConsoleApp\obj\Debug\net10.0\RobotSimulatorConsoleApp.dll
+C:\Users\Morry\source\repos\RobotSimulatorConsoleApp\RobotSimulatorConsoleApp\obj\Debug\net10.0\refint\RobotSimulatorConsoleApp.dll
+C:\Users\Morry\source\repos\RobotSimulatorConsoleApp\RobotSimulatorConsoleApp\obj\Debug\net10.0\RobotSimulatorConsoleApp.pdb
+C:\Users\Morry\source\repos\RobotSimulatorConsoleApp\RobotSimulatorConsoleApp\obj\Debug\net10.0\RobotSimulatorConsoleApp.genruntimeconfig.cache
+C:\Users\Morry\source\repos\RobotSimulatorConsoleApp\RobotSimulatorConsoleApp\obj\Debug\net10.0\ref\RobotSimulatorConsoleApp.dll
