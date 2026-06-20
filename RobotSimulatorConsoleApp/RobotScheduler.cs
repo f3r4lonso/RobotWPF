@@ -27,10 +27,11 @@ namespace RobotSimulatorConsoleApp;
         private readonly ConcurrentBag<Task> _monitoringWorkers = new();
 
         private CancellationTokenSource? _cts;
+        private TaskCompletionSource<bool>? _pauseTcs;
 
         private bool _stopMovementRequested = false;
         private bool _stopMonitoringRequested = false;
-        private bool _acceptingNewTasks = true;
+        private bool _stopRequested = false;
 
         public Task Completion { get; private set; } = Task.CompletedTask;
 
@@ -43,9 +44,6 @@ namespace RobotSimulatorConsoleApp;
         {
             if (task == null)
                 throw new ArgumentNullException(nameof(task));
-
-            if (!_acceptingNewTasks)
-                return false;
 
             return _inbound.Writer.TryWrite(task);
         }
@@ -60,10 +58,9 @@ namespace RobotSimulatorConsoleApp;
         {
             try
             {
-                _acceptingNewTasks = false;
+                _stopRequested = true;
                 SchedulerEvent?.Invoke("STOP");
-                // Complete the inbound channel to stop accepting new tasks
-                _inbound.Writer.Complete();
+                _pauseTcs?.TrySetResult(true);
             }
             catch { }
         }
@@ -101,7 +98,8 @@ namespace RobotSimulatorConsoleApp;
             // Resetear los flags
             _stopMovementRequested = false;
             _stopMonitoringRequested = false;
-            _acceptingNewTasks = true;
+            _stopRequested = false;
+            _pauseTcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
 
             // Inicia el distribuidor (no await aquí) para que pueda mover tareas a canales internos
             // mientras los procesadores estén en ejecución y la UI siga encolando.
@@ -154,10 +152,25 @@ namespace RobotSimulatorConsoleApp;
         private async Task DistributorLoop(CancellationToken token)
         {
             var reader = _inbound.Reader;
-            while (await reader.WaitToReadAsync(token))
+
+            while (true)
             {
+                var waitReadTask = reader.WaitToReadAsync(token).AsTask();
+                var completed = await Task.WhenAny(waitReadTask, _pauseTcs!.Task).ConfigureAwait(false);
+                if (completed == _pauseTcs.Task)
+                    break;
+
+                if (!await waitReadTask.ConfigureAwait(false))
+                    break;
+
+                if (_stopRequested)
+                    break;
+
                 while (reader.TryRead(out var task))
                 {
+                    if (_stopRequested)
+                        break;
+
                     // Skip task if its channel is stopped
                     if (task.Type == "Movement" && _stopMovementRequested)
                         continue;
@@ -174,10 +187,10 @@ namespace RobotSimulatorConsoleApp;
                             break;
                     }
                 }
-            }
 
-            _movementChannel.Writer.Complete();
-            _monitoringChannel.Writer.Complete();
+                if (_stopRequested)
+                    break;
+            }
         }
 
         // Procesar movimientos uno a uno; log START/FINISH en rojo.
@@ -185,10 +198,24 @@ namespace RobotSimulatorConsoleApp;
         {
             var reader = _movementChannel.Reader;
 
-            while (await reader.WaitToReadAsync(token))
+            while (true)
             {
+                var waitReadTask = reader.WaitToReadAsync(token).AsTask();
+                var completed = await Task.WhenAny(waitReadTask, _pauseTcs!.Task).ConfigureAwait(false);
+                if (completed == _pauseTcs.Task)
+                    break;
+
+                if (!await waitReadTask.ConfigureAwait(false))
+                    break;
+
+                if (_stopRequested)
+                    break;
+
                 while (reader.TryRead(out var task))
                 {
+                    if (_stopRequested)
+                        break;
+
                     await _movementSemaphore.WaitAsync(token);
                     try
                     {
@@ -201,6 +228,9 @@ namespace RobotSimulatorConsoleApp;
                         _movementSemaphore.Release();
                     }
                 }
+
+                if (_stopRequested)
+                    break;
             }
         }
 
@@ -209,13 +239,39 @@ namespace RobotSimulatorConsoleApp;
         {
             var reader = _monitoringChannel.Reader;
 
-            while (await reader.WaitToReadAsync(token))
+            while (true)
             {
+                var waitReadTask = reader.WaitToReadAsync(token).AsTask();
+                var completed = await Task.WhenAny(waitReadTask, _pauseTcs!.Task).ConfigureAwait(false);
+                if (completed == _pauseTcs.Task)
+                    break;
+
+                if (!await waitReadTask.ConfigureAwait(false))
+                    break;
+
+                if (_stopRequested)
+                    break;
+
                 while (reader.TryRead(out var task))
                 {
+                    if (_stopRequested)
+                        break;
+
+                    var waitSlotTask = _monitoringSemaphore.WaitAsync(token);
+                    var slotCompleted = await Task.WhenAny(waitSlotTask, _pauseTcs.Task).ConfigureAwait(false);
+                    if (slotCompleted == _pauseTcs.Task)
+                        break;
+
+                    await waitSlotTask.ConfigureAwait(false);
+
+                    if (_stopRequested)
+                    {
+                        _monitoringSemaphore.Release();
+                        break;
+                    }
+
                     var worker = Task.Run(async () =>
                     {
-                        await _monitoringSemaphore.WaitAsync(token);
                         try
                         {
                             OnTaskEvent(task, "START", ConsoleColor.Yellow);
@@ -230,6 +286,9 @@ namespace RobotSimulatorConsoleApp;
 
                     _monitoringWorkers.Add(worker);
                 }
+
+                if (_stopRequested)
+                    break;
             }
 
             try

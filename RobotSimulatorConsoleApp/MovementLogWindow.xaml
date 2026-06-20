@@ -2,9 +2,18 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:RobotSimulatorConsoleApp"
-        Title="Movement Log" Height="400" Width="600">
-    <Grid Margin="6">
-        <ListView Name="MovementListView">
+        Title="Movement Log"
+        Height="420"
+        Width="760"
+        MinHeight="280"
+        MinWidth="420"
+        WindowStartupLocation="Manual"
+        Background="White">
+    <Grid Margin="4">
+        <ListView Name="MovementListView"
+                  BorderBrush="#AEB4BF"
+                  BorderThickness="1"
+                  Background="White">
             <ListView.ItemTemplate>
                 <DataTemplate DataType="local:LogEntry">
                     <TextBlock local:LogAttachments.LogEntry="{Binding}" TextWrapping="Wrap" />

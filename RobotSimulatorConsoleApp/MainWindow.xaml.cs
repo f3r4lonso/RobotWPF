@@ -14,6 +14,7 @@ namespace RobotSimulatorConsoleApp
         private ObservableCollection<LogEntry> _movementLogs = new();
         private ObservableCollection<LogEntry> _monitoringLogs = new();
         private bool _processingStarted = false;
+        private Task? _processingTask;
 
         private MovementLogWindow? _movementLogWindow;
         private MonitoringLogWindow? _monitoringLogWindow;
@@ -40,6 +41,8 @@ namespace RobotSimulatorConsoleApp
         {
             Loaded -= MainWindow_Loaded;
 
+            ArrangeStartupWindows();
+
             // Now MainWindow is shown; safe to set Owner and show child windows
             _movementLogWindow!.Owner = this;
             _monitoringLogWindow!.Owner = this;
@@ -49,6 +52,38 @@ namespace RobotSimulatorConsoleApp
 
             // Set focus for keyboard input
             Focus();
+        }
+
+        private void ArrangeStartupWindows()
+        {
+            var workArea = SystemParameters.WorkArea;
+            var left = workArea.Left;
+            var top = workArea.Top;
+            var mainWidth = Math.Min(980, Math.Max(900, (int)(workArea.Width * 0.52)));
+            var rightWidth = Math.Max(420, (int)(workArea.Width - mainWidth));
+            var topHeight = Math.Max(280, (int)(workArea.Height * 0.47));
+            var bottomHeight = Math.Max(280, (int)(workArea.Height - topHeight));
+
+            Left = left;
+            Top = top;
+            Width = mainWidth;
+            Height = workArea.Height;
+
+            if (_monitoringLogWindow != null)
+            {
+                _monitoringLogWindow.Left = left + mainWidth;
+                _monitoringLogWindow.Top = top;
+                _monitoringLogWindow.Width = rightWidth;
+                _monitoringLogWindow.Height = topHeight;
+            }
+
+            if (_movementLogWindow != null)
+            {
+                _movementLogWindow.Left = left + mainWidth;
+                _movementLogWindow.Top = top + topHeight;
+                _movementLogWindow.Width = rightWidth;
+                _movementLogWindow.Height = bottomHeight;
+            }
         }
 
         private void OnSchedulerThreadStarted(string threadName, System.ConsoleColor color)
@@ -208,13 +243,14 @@ namespace RobotSimulatorConsoleApp
             if (_processingStarted)
                 return;
 
-            // Start processing asynchronously (non-blocking)
             _processingStarted = true;
+            _processingTask = _scheduler.StartProcessingAsync();
+
             _ = Task.Run(async () =>
             {
                 try
                 {
-                    await _scheduler.StartProcessingAsync();
+                    await _processingTask;
                 }
                 catch { }
             });
@@ -231,19 +267,22 @@ namespace RobotSimulatorConsoleApp
             // Wait for completion (all running tasks to finish)
             try
             {
-                await _scheduler.Completion;
+                if (_processingTask != null)
+                {
+                    await _processingTask;
+                }
+                else
+                {
+                    await _scheduler.Completion;
+                }
             }
             catch (OperationCanceledException)
             {
                 // Expected when stopping
             }
 
-            // Create a fresh scheduler for future use
-            _scheduler = new RobotScheduler();
-            _scheduler.TaskEvent += OnSchedulerTaskEvent;
-            _scheduler.ThreadStarted += OnSchedulerThreadStarted;
-            _scheduler.SchedulerEvent += OnSchedulerEvent;
             _processingStarted = false;
+            _processingTask = null;
         }
 
         private void OnClear(object sender, RoutedEventArgs e)
@@ -257,6 +296,7 @@ namespace RobotSimulatorConsoleApp
             _scheduler.ThreadStarted += OnSchedulerThreadStarted;
             _scheduler.SchedulerEvent += OnSchedulerEvent;
             _processingStarted = false;
+            _processingTask = null;
         }
 
         private void MainWindow_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
