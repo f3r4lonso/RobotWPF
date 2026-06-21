@@ -6,6 +6,7 @@ namespace RobotSimulatorConsoleApp
 {
     public partial class MonitoringLogWindow : Window
     {
+        // Binds the monitoring log window to the shared log collection.
         public MonitoringLogWindow(ObservableCollection<LogEntry> source)
         {
             InitializeComponent();

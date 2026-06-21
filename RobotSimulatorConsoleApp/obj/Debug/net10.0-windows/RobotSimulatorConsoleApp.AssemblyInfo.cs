@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RobotSimulatorConsoleApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bbfde49a8d5c592056b1154fd282558a52b6ed07")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b8a14bf0a3bdc71e8d3e29bb1f3952df612a84b0")]
 [assembly: System.Reflection.AssemblyProductAttribute("RobotSimulatorConsoleApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RobotSimulatorConsoleApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

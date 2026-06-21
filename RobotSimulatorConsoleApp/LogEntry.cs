@@ -3,11 +3,13 @@ using System.Windows.Media;
 
 namespace RobotSimulatorConsoleApp
 {
+    // Represents one line in a log window.
     public class LogEntry
     {
         public string Message { get; set; } = string.Empty;
         public Brush Color { get; set; } = Brushes.White;
         
+        // Splits the message into colored inline runs for display.
         public Inline GetFormattedInline()
         {
             var span = new Span();

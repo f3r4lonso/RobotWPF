@@ -6,6 +6,7 @@ namespace RobotSimulatorConsoleApp
 {
     public partial class MovementLogWindow : Window
     {
+        // Binds the movement log window to the shared log collection.
         public MovementLogWindow(ObservableCollection<LogEntry> source)
         {
             InitializeComponent();
